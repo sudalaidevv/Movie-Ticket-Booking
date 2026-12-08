@@ -1,26 +1,30 @@
+
 body {
     background: #080D1B;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 .container {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     row-gap: 40px;
-    column-gap: 33px;
-    padding: 20px 20px 20px 20px;
-    overflow-block: auto;
+    column-gap: 25px;
+    padding: 20px;
+    justify-items: center;
 }
 
 .con {
-
-    height: 500px;
-    width:290px;
+    width: 100%;
+    max-width: 290px;
+    min-height: 500px;
+    box-sizing: border-box;
     border-radius: 10px;
     border: 1px solid #20A4A9;
-    background: linear-gradient( 135deg, #032341,#162449,#224694);
+    background: linear-gradient(135deg, #032341, #162449, #224694);
     padding: 1px;
     transition: all 0.6s ease-in-out;
-    transform: scale(1);
 }
 
 .con:hover {
@@ -32,109 +36,76 @@ body {
     display: flex;
     justify-content: center;
     overflow: hidden;
-    position: relative;
-    left: 5px;
+    width: 100%;
 }
+
 .movie-title {
     color: #F5E6C8;
-    font-family:Georgia, 'Times New Roman', Times, serif;
+    font-family: Georgia, 'Times New Roman', Times, serif;
     font-size: 15px;
     font-weight: 600;
     letter-spacing: 1px;
     text-align: center;
-    justify-content: center;
     margin: 15px 8px;
     text-transform: capitalize;
     text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
 }
 
 .img {
-    width: 300px;
+    width: 100%;
+    max-width: 280px;
     height: 400px;
     object-fit: cover;
-    position: relative;
-    top: 10px;
-    left: -10px;
-   
-
+    margin-top: 10px;
 }
 
-h3 {
+.con h3 {
     color: white;
     margin: 15px;
     display: flex;
     justify-content: center;
-
 }
 
 .ton {
     background: linear-gradient(110deg, #152f66, #15315c);
     color: white;
     border: none;
-    position: relative;
-    left: 24px;
     width: 120px;
-    height: 30px;
-
-
+    height: 35px;
+    margin: 0 5px;
+    cursor: pointer;
 }
 
 .ton:hover {
-    background: linear-gradient( 110deg,#5e46e7,#224d9c);
+    background: linear-gradient(110deg, #5e46e7, #224d9c);
 }
 
-
-
-@media (max-width: 900px) {
-
+/* Tablet */
+@media (max-width: 1000px) {
     .container {
-        grid-template-columns: repeat(2, 1fr);
-        justify-items: center;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 30px;
     }
-
-    .con {
-        width: 100%;
-        max-width: 290px;
-        box-sizing: border-box;
-    }
-
 }
 
-
+/* Mobile */
 @media (max-width: 600px) {
-
     .container {
         grid-template-columns: 1fr;
-        justify-items: center;
         padding: 15px;
         gap: 25px;
     }
 
     .con {
-        width: 100%;
-        max-width: 290px;
-        box-sizing: border-box;
-    }
-
-}
-
-
-/* Mobile - Movie Card Design */
-@media (max-width: 600px) {
-
-    .imagebox {
-        left: 0;
-        width: 100%;
+        max-width: 320px;
+        min-height: auto;
+        padding-bottom: 15px;
     }
 
     .img {
-        width: 100%;
-        max-width: 280px;
-        height: 400px;
-        object-fit: cover;
-        top: 0;
-        left: 0;
+        max-width: 100%;
+        height: auto;
+        aspect-ratio: 3 / 4;
     }
 
     .con h3 {
@@ -143,12 +114,7 @@ h3 {
     }
 
     .ton {
-        position: static;
-        width: calc(50% - 12px);
-        height: 35px;
-        margin: 0 4px;
-        font-size: 12px;
+        width: 45%;
+        margin: 4px;
     }
-
 }
-
