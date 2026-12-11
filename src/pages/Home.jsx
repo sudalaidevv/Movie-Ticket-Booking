@@ -33,6 +33,8 @@ function Home() {
     return (
     
     <>
+
+    
           
             <Navbar search={search} setSearch={setSearch} />
 
@@ -44,6 +46,7 @@ function Home() {
                     .filter((movie) =>
                         movie.title.toLowerCase().includes(search.toLowerCase()))
                     .map((movie) => (
+    
                         <div className="con"
                             key={movie._id}>
 
@@ -64,6 +67,7 @@ function Home() {
                                 onClick={()=>addToCart(movie)}
                                 className="ton">ADD TO CART
                                 </button>
+                        
                         </div>
                     ))
                 }
